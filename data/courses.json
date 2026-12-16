@@ -1,0 +1,55 @@
+[
+  {
+    "id": "dd543074-8214-4bee-8307-223067ddd2ad",
+    "title": "Introduction to Programming",
+    "instructor": "Aliya Nurlanova",
+    "level": "beginner",
+    "credits": 5,
+    "createdAt": "2026-12-16T11:49:26.488Z",
+    "updatedAt": "2026-12-16T11:49:26.488Z"
+  },
+  {
+    "id": "284483ae-6429-432e-a2c6-4323e28550fe",
+    "title": "Databases",
+    "instructor": "Daniyar Akhmetov",
+    "level": "intermediate",
+    "credits": 5,
+    "createdAt": "2026-12-16T11:49:26.551Z",
+    "updatedAt": "2026-12-16T11:49:26.551Z"
+  },
+  {
+    "id": "862bb881-1904-4b83-99f4-fa1ebb12389c",
+    "title": "Web Technologies 1",
+    "instructor": "Marat Ospanov",
+    "level": "beginner",
+    "credits": 4,
+    "createdAt": "2026-12-16T11:49:26.609Z",
+    "updatedAt": "2026-12-16T11:49:26.609Z"
+  },
+  {
+    "id": "70ab5d4c-4c7b-4949-b095-6c9f1979ded1",
+    "title": "Algorithms and Data Structures",
+    "instructor": "Saule Karimova",
+    "level": "intermediate",
+    "credits": 6,
+    "createdAt": "2026-12-16T11:49:26.669Z",
+    "updatedAt": "2026-12-16T11:49:26.669Z"
+  },
+  {
+    "id": "c2fd2762-5fd7-49e8-a027-3fd2e4e62495",
+    "title": "Machine Learning",
+    "instructor": "Timur Bekov",
+    "level": "advanced",
+    "credits": 8,
+    "createdAt": "2026-12-16T11:49:26.731Z",
+    "updatedAt": "2026-12-16T11:49:26.731Z"
+  },
+  {
+    "id": "d9997327-2efd-4290-9888-eb67d8c4da99",
+    "title": "Distributed Systems",
+    "instructor": "Dana Iskakova",
+    "level": "advanced",
+    "createdAt": "2026-12-16T11:49:26.785Z",
+    "updatedAt": "2026-12-16T11:49:26.785Z"
+  }
+]
