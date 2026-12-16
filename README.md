@@ -4,7 +4,7 @@ A JSON API in pure Node.js, without frameworks. Records are stored in `data/cour
 
 - **Full name:** Kuatbay Merey
 - **Group:** SE-2537
-- **Variant:** 6 (Courses, `/api/courses`, filter by `level`)
+- **Variant:** 6 (last digit of student ID: 6), Courses, `/api/courses`, filter by `level`
 
 ## Install and run
 
