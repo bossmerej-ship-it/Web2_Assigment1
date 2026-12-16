@@ -1,6 +1,6 @@
 import { randomUUID } from 'node:crypto';
 import { RESOURCE, RESOURCE_PATH, STUDENT } from './config.js';
-import { readAll, updateAll } from './storage.js';
+import { readAll, writeAll } from './storage.js';
 import { HttpError, parseBody, sendJson } from './utils.js';
 import { pickCourseFields, validateCourse } from './validate.js';
 
@@ -55,40 +55,40 @@ export async function createCourse({ req, res }) {
   const fields = await readCourseFields(req);
   const now = new Date().toISOString();
   const course = { id: randomUUID(), ...fields, createdAt: now, updatedAt: now };
-  await updateAll((courses) => courses.push(course));
+
+  const courses = await readAll();
+  courses.push(course);
+  await writeAll(courses);
   sendJson(res, 201, { data: course }, { Location: `${RESOURCE_PATH}/${course.id}` });
 }
 
 export async function replaceCourse({ req, res, params }) {
   // The record is checked before the body: 404 has priority over 400.
-  findIndexOrThrow(await readAll(), params.id);
+  const courses = await readAll();
+  const index = findIndexOrThrow(courses, params.id);
   const fields = await readCourseFields(req);
 
-  const course = await updateAll((courses) => {
-    const index = findIndexOrThrow(courses, params.id);
-    const { id, createdAt } = courses[index];
-    courses[index] = { id, ...fields, createdAt, updatedAt: new Date().toISOString() };
-    return courses[index];
-  });
-  sendJson(res, 200, { data: course });
+  const { id, createdAt } = courses[index];
+  courses[index] = { id, ...fields, createdAt, updatedAt: new Date().toISOString() };
+  await writeAll(courses);
+  sendJson(res, 200, { data: courses[index] });
 }
 
 export async function updateCourse({ req, res, params }) {
-  findIndexOrThrow(await readAll(), params.id);
+  const courses = await readAll();
+  const index = findIndexOrThrow(courses, params.id);
   const fields = await readCourseFields(req, { partial: true });
 
-  const course = await updateAll((courses) => {
-    const index = findIndexOrThrow(courses, params.id);
-    courses[index] = { ...courses[index], ...fields, updatedAt: new Date().toISOString() };
-    return courses[index];
-  });
-  sendJson(res, 200, { data: course });
+  courses[index] = { ...courses[index], ...fields, updatedAt: new Date().toISOString() };
+  await writeAll(courses);
+  sendJson(res, 200, { data: courses[index] });
 }
 
 export async function deleteCourse({ res, params }) {
-  await updateAll((courses) => {
-    courses.splice(findIndexOrThrow(courses, params.id), 1);
-  });
+  const courses = await readAll();
+  const index = findIndexOrThrow(courses, params.id);
+  courses.splice(index, 1);
+  await writeAll(courses);
   res.writeHead(204);
   res.end();
 }

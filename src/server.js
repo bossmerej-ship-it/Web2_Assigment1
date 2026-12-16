@@ -1,7 +1,7 @@
 import http from 'node:http';
 import { PORT } from './config.js';
 import { handleRequest } from './router.js';
-import { initStorage } from './storage.js';
+import { createFileIfMissing } from './storage.js';
 import { HttpError, sendError } from './utils.js';
 
 function logWhenFinished(req, res) {
@@ -27,7 +27,7 @@ const server = http.createServer(async (req, res) => {
   }
 });
 
-await initStorage();
+await createFileIfMissing();
 server.listen(PORT, () => {
   console.log(`Server is running on http://localhost:${PORT}`);
 });
